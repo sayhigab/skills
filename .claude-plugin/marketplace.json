@@ -29,6 +29,30 @@
         "name": "sayhigab"
       },
       "homepage": "https://github.com/sayhigab/skills/tree/main/skills/aprimorar-design-site"
+    },
+    {
+      "name": "editing-skill",
+      "displayName": "editing-skill",
+      "description": "Transforma uma ideia em anúncio vertical com roteiro, animação e som. Revisa o MP4 com o Watch e confere as correções antes da entrega.",
+      "source": "./",
+      "skills": [
+        "./skills/editing-skill"
+      ],
+      "category": "design",
+      "keywords": [
+        "vídeo",
+        "edição",
+        "reels",
+        "shorts",
+        "motion design",
+        "3D",
+        "Watch"
+      ],
+      "license": "MIT",
+      "author": {
+        "name": "sayhigab"
+      },
+      "homepage": "https://github.com/sayhigab/skills/tree/main/skills/editing-skill"
     }
   ]
 }

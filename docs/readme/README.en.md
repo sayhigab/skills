@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/sayhigab/skills/stargazers"><img src="https://img.shields.io/github/stars/sayhigab/skills?style=flat&amp;label=%E2%98%85&amp;color=7C3AED" alt="GitHub stars" /></a>
-  <!-- selo:inicio --><img src="https://img.shields.io/badge/skills-1-7C3AED?style=flat" alt="1 skill(s)" /><!-- selo:fim -->
+  <!-- selo:inicio --><img src="https://img.shields.io/badge/skills-2-7C3AED?style=flat" alt="2 skill(s)" /><!-- selo:fim -->
   <img src="https://img.shields.io/badge/license-MIT-7C3AED?style=flat" alt="MIT license" />
   <a href="https://github.com/sayhigab/skills/actions/workflows/validar.yml"><img src="https://img.shields.io/github/actions/workflow/status/sayhigab/skills/validar.yml?branch=main&amp;style=flat&amp;label=checks" alt="Checks" /></a>
   <img src="https://img.shields.io/badge/Claude%20%7C%20ChatGPT%20%7C%20Codex-4493F8?style=flat-square" alt="Works with Claude, ChatGPT and Codex" />
@@ -44,6 +44,23 @@ Improves an existing website without changing its identity — design, animation
   <a href="../../skills/aprimorar-design-site"><img src="../../exemplos/aprimorar-design-site/capa.jpg" alt="Website design polish" width="100%" /></a>
 </td>
 </tr>
+<tr>
+<td width="50%" valign="middle">
+
+### editing-skill
+
+Turns a brief into a vertical ad with motion and sound. Reviews the exported MP4 with Watch and checks each fix before delivery.
+
+**[Download .skill](https://github.com/sayhigab/skills/raw/main/dist/editing-skill.skill)** — Claude and Codex<br>
+**[Download .zip](https://github.com/sayhigab/skills/raw/main/dist/editing-skill-chatgpt.zip)** — ChatGPT (custom GPT)
+
+[Details (in Portuguese) →](../../skills/editing-skill)
+
+</td>
+<td width="50%">
+  <a href="../../skills/editing-skill"><img src="../../exemplos/editing-skill/capa.jpg" alt="editing-skill" width="100%" /></a>
+</td>
+</tr>
 </table>
 <!-- skills:fim -->
 
@@ -51,8 +68,8 @@ Improves an existing website without changing its identity — design, animation
 
 - **Portuguese-first** — instructions, examples and replies designed for Portuguese speakers.
 - **Automatic** — ask in your own words and the AI knows when to use the skill. No commands to memorize.
-- **Tested for real** — each one is used on a real case before release, with a before-and-after example.
-- **Lightweight** — nothing to install besides the skill; scripts only need Node, with no dependencies.
+- **Real examples** — see each skill in action before installing it.
+- **Requirements by skill** — design uses Node.js. Video review uses Python 3.11+, FFmpeg, FFprobe and Watch.
 - **Free and open** — MIT license: use it, adapt it, share it.
 
 ---
@@ -98,6 +115,7 @@ Each skill comes in two files: the **`.skill`**, which works in Claude and Codex
 ```text
 /plugin marketplace add sayhigab/skills
 /plugin install aprimorar-design-site@sayhigab-skills
+/plugin install editing-skill@sayhigab-skills
 ```
 
 _To get updates: `/plugin marketplace update sayhigab-skills`._
@@ -132,10 +150,10 @@ Loading is progressive: only `name` and `description` stay in context; the `SKIL
 
 | Platform | Install | Skill scripts |
 | :-- | :-- | :-- |
-| Claude Code | `/plugin`, or copy to `~/.claude/skills/` (user) or `.claude/skills/` (project) | Run on your machine (Node 18+) |
+| Claude Code | `/plugin`, or copy to `~/.claude/skills/` (user) or `.claude/skills/` (project) | Run on your machine |
 | Claude (web and app) | Upload the `.skill` | Run in Claude's code execution environment |
 | Codex | Open the `.skill` in the app, or copy to `~/.codex/skills/` | Run on your machine |
-| ChatGPT | Custom GPT (instructions + knowledge) | Through Code Interpreter; without Node, the model applies the rules manually |
+| ChatGPT | Custom GPT (instructions + knowledge) | Execution and review depend on the tools available in the environment |
 
 In Claude Code, the repository is a plugin marketplace and each skill is its own plugin — install only the ones you want.
 

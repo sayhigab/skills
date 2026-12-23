@@ -1,0 +1,4 @@
+interface:
+  display_name: "editing-skill"
+  short_description: "Crie anúncios em vídeo com 3D e revisão pelo Watch"
+  default_prompt: "Use $editing-skill para criar um vídeo de 30 segundos divulgando o Mercado X da minha cidade."

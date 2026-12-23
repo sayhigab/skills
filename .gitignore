@@ -4,3 +4,6 @@ Thumbs.db
 *.log
 .claude/settings.local.json
 *-workspace/
+
+# Relatórios locais da revisão de vídeo
+exemplos/editing-skill/*-qa-*/

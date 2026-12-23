@@ -1,0 +1,43 @@
+# editing-skill
+
+Uma frase basta para começar. A skill monta o roteiro, anima o produto e revisa o vídeo exportado. Se uma frase some rápido demais ou a música cobre a voz, ela ajusta a edição e confere a nova versão.
+
+**[Baixar para Claude ou Codex](https://github.com/sayhigab/skills/raw/main/dist/editing-skill.skill)** · **[Baixar para ChatGPT](https://github.com/sayhigab/skills/raw/main/dist/editing-skill-chatgpt.zip)** · [Como instalar](../../README.md#instalar)
+
+## Veja em seis segundos
+
+> Faça um anúncio vertical de seis segundos para o Pulso, um metrônomo a 120 BPM. Use o som das batidas, sem locução.
+
+[![Três cenas do Pulso com o ponteiro em movimento](../../exemplos/editing-skill/capa.jpg)](https://github.com/sayhigab/skills/raw/main/exemplos/editing-skill/pulso.mp4)
+
+[Baixar o exemplo com som · MP4](https://github.com/sayhigab/skills/raw/main/exemplos/editing-skill/pulso.mp4)
+
+| Tempo | O que acontece |
+| --- | --- |
+| 0–2 s | “Fora do tempo?” convida quem toca a acompanhar a batida. |
+| 2–4 s | O ponteiro marca duas batidas por segundo. O texto revela os 120 BPM. |
+| 4–6 s | A marca aparece com o convite “Toque junto.” O ritmo continua até o fim. |
+
+Pulso é um produto fictício. Nesta demonstração compacta de 540 × 960, a revisão incluiu as três cenas selecionadas pelo Watch, as sequências de quadros do MP4 e a escuta das doze batidas.
+
+## Experimente
+
+- “Faça um vídeo de 10 segundos para este fone. Mostre como ele dobra e cabe no bolso.”
+- “Crie um Reel de 15 segundos para a minha cafeteria. Use as fotos anexas e o som do café sendo passado.”
+- “Divulgue o Mercado X em 30 segundos. Mostre uma ideia de jantar com três ingredientes.”
+
+Por padrão, a skill trabalha em português brasileiro e formato vertical 9:16. Sem duração indicada, usa 30 segundos. Se tiver fotos, logotipo ou uma oferta confirmada, envie junto com o pedido.
+
+## Para produzir e revisar
+
+O fluxo completo usa um agente com acesso a arquivos e execução local. A ferramenta de animação depende da cena. Sculta, Three.js e HyperFrames são opções. A revisão usa Python 3.11+, FFmpeg, FFprobe e a [CLI do Watch](https://pypi.org/project/watch-skill/). Esses programas são instalados separadamente. Rode `watch-skill doctor --json` para conferir o ambiente.
+
+Para testar a revisão a partir da raiz deste repositório, copie o MP4 para uma pasta de trabalho ou use o exemplo diretamente.
+
+```sh
+python skills/editing-skill/scripts/revisar.py exemplos/editing-skill/pulso.mp4 --segundos 6 --sem-fala
+```
+
+O script cria uma pasta ao lado do vídeo com imagens, medições e o relatório do Watch. A avaliação exige examinar os quadros e ouvir o áudio. Em ambientes sem acesso às ferramentas, inclusive GPTs personalizados, a entrega indica o que foi possível executar e quais verificações ficaram pendentes.
+
+[Direção e roteiro](references/direcao.md) · [Produção e revisão](references/producao.md) · [Voltar ao catálogo](../../README.md)
