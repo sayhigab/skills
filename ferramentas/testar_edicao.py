@@ -26,10 +26,13 @@ with tempfile.TemporaryDirectory(prefix="editing skill ") as folder:
     skill = tmp / "editing-skill"
     with ZipFile(root / "dist/editing-skill-chatgpt.zip") as kit:
         assert kit.testzip() is None
-        for item in ("references/montagem.md", "scripts/efeitos.py", "scripts/revisar.py"):
+        for item in ("references/montagem.md", "references/narrativa.md", "scripts/ensaio.py",
+                     "scripts/efeitos.py", "scripts/revisar.py"):
             assert kit.read("conhecimento/" + Path(item).name) == (skill / item).read_bytes()
     sfx = skill / "scripts/efeitos.py"
     review = skill / "scripts/revisar.py"
+    trial = skill / "scripts/ensaio.py"
+    run(trial, "--help")
     run(review, "--help")
     run(sfx, "sons.wav", "--segundos", "3", "--evento", "0:toque:-8",
         "--evento", "1:passagem:-9", "--evento", "1:impacto:-9", "--evento", "2:brilho:-8")
@@ -43,6 +46,16 @@ with tempfile.TemporaryDirectory(prefix="editing skill ") as folder:
     assert not (tmp / "erro.wav").exists()
     if "--watch" in sys.argv:
         shutil.copy(root / "exemplos/editing-skill/pulso.mp4", tmp)
+        ffmpeg = shutil.which("ffmpeg") or str(Path.home()/".watch-skill"/"bin"/
+                                             ("ffmpeg.exe" if sys.platform=="win32" else "ffmpeg"))
+        subprocess.run([ffmpeg, "-v", "error", "-i", "pulso.mp4", "-t", "2", "-an",
+                        "-vf", "hflip", "alternativa.mp4"], cwd=tmp, check=True)
+        data = json.loads(run(trial, "pulso.mp4", "alternativa.mp4", "--saida", "teste"))
+        assert data["janela_s"] == 2 and data["versoes"]["A"]["audio"]
+        assert not data["versoes"]["B"]["audio"]
+        for name in ("aberturas.jpg", "A-emenda.mp4", "B-emenda.mp4"):
+            assert (tmp / "teste" / name).stat().st_size > 0
+        run(trial, "pulso.mp4", "pulso.mp4", "--saida", "erro", code=2)
         result = json.loads(run(review, "pulso.mp4", "--segundos", "6",
                                 "--sem-fala", "--corte", "2", "--corte", "4"))
         assert not result["alertas"] and len(result["cortes"]) == 2

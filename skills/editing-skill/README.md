@@ -35,6 +35,18 @@ Pulso é um produto fictício. Nesta demonstração compacta de 540 × 960, a re
 
 Por padrão, a skill trabalha em português brasileiro e formato vertical 9:16. Sem duração indicada, usa 30 segundos. Se tiver fotos, logotipo ou uma oferta confirmada, envie junto com o pedido.
 
+## Compare duas aberturas
+
+Para explicar por que um fone dobrável cabe na mochila, experimente começar pelo pivô da haste ou pela dificuldade de fechar o zíper. Mantenha a fala igual nas duas provas e veja em qual delas se entende mais cedo o que está em jogo.
+
+```sh
+python skills/editing-skill/scripts/ensaio.py ideia-a.mp4 ideia-b.mp4 --saida prova-01
+```
+
+Abra **aberturas.jpg** para comparar seis instantes dos três primeiros segundos. Ouça os MP4 de emenda, que juntam o fim ao começo. Com uma única versão, passe só um arquivo. Use uma pasta de saída nova.
+
+[Como ligar a fala ao movimento e escolher o fechamento](references/narrativa.md)
+
 ## Para produzir e revisar
 
 O fluxo completo usa um agente com acesso a arquivos e execução local. A ferramenta de animação depende da cena. Sculta, Three.js e HyperFrames são opções. A revisão usa Python 3.11+, FFmpeg, FFprobe e a [CLI do Watch](https://pypi.org/project/watch-skill/). Esses programas são instalados separadamente. Rode `watch-skill doctor --json` para conferir o ambiente.
