@@ -20,6 +20,13 @@ Uma frase basta para começar. A skill monta o roteiro, anima o produto e revisa
 
 Pulso é um produto fictício. Nesta demonstração compacta de 540 × 960, a revisão incluiu as três cenas selecionadas pelo Watch, as sequências de quadros do MP4 e a escuta das doze batidas.
 
+## O que a edição leva em conta
+
+- **Referências e estilo** — registra decisões do projeto e trechos reprovados para orientar a versão seguinte.
+- **Pessoas em cena** — orienta cortes de fala, reenquadramento, revisão de máscaras e legendas com tempos editáveis.
+- **Som** — gera quatro efeitos em WAV com Python, sem baixar bibliotecas. A [receita de montagem](references/montagem.md) mostra como marcar o instante de cada som.
+- **Continuidade** — gera sequências ampliadas dos cortes escolhidos e indica onde investigar tela preta, pausas visuais e silêncio.
+
 ## Experimente
 
 - “Faça um vídeo de 10 segundos para este fone. Mostre como ele dobra e cabe no bolso.”
@@ -35,9 +42,9 @@ O fluxo completo usa um agente com acesso a arquivos e execução local. A ferra
 Para testar a revisão a partir da raiz deste repositório, copie o MP4 para uma pasta de trabalho ou use o exemplo diretamente.
 
 ```sh
-python skills/editing-skill/scripts/revisar.py exemplos/editing-skill/pulso.mp4 --segundos 6 --sem-fala
+python skills/editing-skill/scripts/revisar.py exemplos/editing-skill/pulso.mp4 --segundos 6 --sem-fala --corte 2 --corte 4
 ```
 
-O script cria uma pasta ao lado do vídeo com imagens, medições e o relatório do Watch. A avaliação exige examinar os quadros e ouvir o áudio. Em ambientes sem acesso às ferramentas, inclusive GPTs personalizados, a entrega indica o que foi possível executar e quais verificações ficaram pendentes.
+No exemplo, os cortes mudam de cor aos 2 e 4 segundos. Os silêncios entre batidas são intencionais. O script cria uma pasta ao lado do vídeo com imagens, medições e o relatório do Watch. A avaliação exige examinar os quadros e ouvir o áudio. Em ambientes sem acesso às ferramentas, inclusive GPTs personalizados, a entrega indica o que foi possível executar e quais verificações ficaram pendentes.
 
 [Direção e roteiro](references/direcao.md) · [Produção e revisão](references/producao.md) · [Voltar ao catálogo](../../README.md)

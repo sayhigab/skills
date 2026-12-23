@@ -18,3 +18,5 @@ jobs:
         run: node ferramentas/build.mjs --verificar
       - name: Sintaxe dos scripts
         run: for f in $(git ls-files 'skills/**/*.js' 'skills/**/*.mjs' 'ferramentas/*.mjs'); do node --check "$f"; done
+      - name: Testar pacotes de edição em pasta vazia
+        run: python3 ferramentas/testar_edicao.py
