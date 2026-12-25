@@ -1,4 +1,6 @@
 """Teste dos arquivos distribuídos em uma pasta vazia. --watch exige o ambiente audiovisual."""
+import argparse
+import hashlib
 import json
 import shutil
 import subprocess
@@ -9,6 +11,17 @@ from pathlib import Path
 from zipfile import ZipFile
 
 root = Path(__file__).resolve().parents[1]
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--watch", action="store_true", help="Testa também o exemplo público com Watch.")
+parser.add_argument("--referencia-lens", type=Path,
+                    help="MP4 aprovado local, não distribuído; testa a referência exata.")
+args = parser.parse_args()
+if args.referencia_lens:
+    ref = args.referencia_lens.resolve(strict=True)
+    with ref.open("rb") as f:
+        assert hashlib.file_digest(f, "sha256").hexdigest() == (
+            "49229b55ec95e448034f51e093d7bd37e09fc548fb99441c5089c2c6b99b4e58"
+        ), "Arquivo diferente da referência aprovada."
 
 
 def run(script, *args, code=0):
@@ -26,7 +39,7 @@ with tempfile.TemporaryDirectory(prefix="editing skill ") as folder:
     skill = tmp / "editing-skill"
     with ZipFile(root / "dist/editing-skill-chatgpt.zip") as kit:
         assert kit.testzip() is None
-        for item in ("references/montagem.md", "references/narrativa.md", "scripts/ensaio.py",
+        for item in ("references/montagem.md", "references/narrativa.md", "references/google-lens.md", "scripts/ensaio.py",
                      "scripts/efeitos.py", "scripts/revisar.py"):
             assert kit.read("conhecimento/" + Path(item).name) == (skill / item).read_bytes()
     sfx = skill / "scripts/efeitos.py"
@@ -44,7 +57,7 @@ with tempfile.TemporaryDirectory(prefix="editing skill ") as folder:
             wav.readframes(43200)
     run(sfx, "erro.wav", "--segundos", "1", "--evento", "0:passagem:-9", code=2)
     assert not (tmp / "erro.wav").exists()
-    if "--watch" in sys.argv:
+    if args.watch:
         shutil.copy(root / "exemplos/editing-skill/pulso.mp4", tmp)
         ffmpeg = shutil.which("ffmpeg") or str(Path.home()/".watch-skill"/"bin"/
                                              ("ffmpeg.exe" if sys.platform=="win32" else "ffmpeg"))
@@ -63,4 +76,19 @@ with tempfile.TemporaryDirectory(prefix="editing skill ") as folder:
                    for row in result["cortes"])
         assert "silêncio" in {e["tipo"] for e in result["inspecionar"]}
         print("Watch e duas grades de corte verificados.")
+    if args.referencia_lens:
+        # O teste usa a referência autorizada localmente e não altera o original.
+        local = tmp / "referencia.mp4"
+        shutil.copyfile(ref, local)
+        result = json.loads(run(review, str(local), "--segundos", "10", "--corte", "2.04",
+                                "--corte", "3.9", "--corte", "5.525", "--corte", "7.38"))
+        assert not result["alertas"]
+        assert (result["largura"], result["altura"], result["fps"], result["segundos"]) == (1080, 1920, 60, 10)
+        assert result["audio"]
+        assert abs(result["lufs"] + 16) <= 0.2
+        assert abs(result["pico_dbtp"] + 2.1) <= 0.2
+        assert len(result["cortes"]) == 4
+        assert all((Path(result["pasta"]) / row["arquivo"]).stat().st_size > 0 for row in result["cortes"])
+        assert result["estado"] == "Falta julgamento audiovisual"
+        print("Referência aprovada: mídia, mixagem e quatro cortes verificados. Julgamento editorial separado.")
     print("Pacotes e efeitos verificados.")

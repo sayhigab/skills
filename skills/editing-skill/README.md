@@ -64,3 +64,13 @@ python skills/editing-skill/scripts/revisar.py exemplos/editing-skill/pulso.mp4 
 No exemplo, os cortes mudam de cor aos 2 e 4 segundos. Os silêncios entre batidas são intencionais. O script cria uma pasta ao lado do vídeo com imagens, medições e o relatório do Watch. A avaliação exige examinar os quadros e ouvir o áudio. Em ambientes sem acesso às ferramentas, inclusive GPTs personalizados, a entrega indica o que foi possível executar e quais verificações ficaram pendentes.
 
 [Direção e roteiro](references/direcao.md) · [Produção e revisão](references/producao.md) · [Voltar ao catálogo](../../README.md)
+
+### Teste da referência aprovada (opcional)
+
+Se você possui o MP4 exato do estudo Google Lens, pode conferir a integridade da mídia e as métricas publicadas sem compartilhar o vídeo:
+
+```sh
+python ferramentas/testar_edicao.py --referencia-lens "/caminho/Google-Lens-10s.mp4"
+```
+
+O teste exige Watch, FFmpeg e FFprobe no ambiente. Ele verifica os pacotes numa pasta vazia e o arquivo pelo hash; mede duração, dimensões, taxa de quadros, níveis de áudio e quatro pontos críticos. Não mede criatividade, não comprova o resultado de outra geração e não envia a mídia ao GitHub.
