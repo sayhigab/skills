@@ -61,7 +61,7 @@ Para testar a revisão a partir da raiz deste repositório, copie o MP4 para uma
 python skills/editing-skill/scripts/revisar.py exemplos/editing-skill/pulso.mp4 --segundos 6 --sem-fala --corte 2 --corte 4
 ```
 
-No exemplo, os cortes mudam de cor aos 2 e 4 segundos. Os silêncios entre batidas são intencionais. O script cria uma pasta ao lado do vídeo com imagens, medições e o relatório do Watch. A avaliação exige examinar os quadros e ouvir o áudio. Em ambientes sem acesso às ferramentas, inclusive GPTs personalizados, a entrega indica o que foi possível executar e quais verificações ficaram pendentes.
+No exemplo, os cortes mudam de cor aos 2 e 4 segundos. Os silêncios entre batidas são intencionais. O script cria uma pasta nova ao lado do vídeo a cada execução, com o hash no nome e um identificador único, preservando as evidências anteriores. Abra o caminho retornado no campo pasta do JSON. Falhas de extração ou do Watch permanecem visíveis em alertas; a saída 1 indica revisão técnica incompleta. A avaliação exige examinar os quadros e ouvir o áudio. Em ambientes sem acesso às ferramentas, inclusive GPTs personalizados, a entrega indica o que foi possível executar e quais verificações ficaram pendentes.
 
 [Direção e roteiro](references/direcao.md) · [Produção e revisão](references/producao.md) · [Voltar ao catálogo](../../README.md)
 
