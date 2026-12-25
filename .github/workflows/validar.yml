@@ -2,7 +2,7 @@ name: Validação
 
 on:
   push:
-    branches: [main]
+    branches: [main, dev/editing-skill-lab]
   pull_request:
 
 jobs:
@@ -20,3 +20,9 @@ jobs:
         run: for f in $(git ls-files 'skills/**/*.js' 'skills/**/*.mjs' 'ferramentas/*.mjs'); do node --check "$f"; done
       - name: Testar pacotes de edição em pasta vazia
         run: python3 ferramentas/testar_edicao.py
+      - name: Instalar FFmpeg para regressões de mídia no laboratório
+        if: github.ref == 'refs/heads/dev/editing-skill-lab'
+        run: command -v ffmpeg && command -v ffprobe || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - name: Testar falhas reais de evidência e contrato de áudio
+        if: github.ref == 'refs/heads/dev/editing-skill-lab'
+        run: python3 ferramentas/testar_revisao.py --media
