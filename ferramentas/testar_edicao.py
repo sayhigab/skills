@@ -45,6 +45,8 @@ with tempfile.TemporaryDirectory(prefix="editing skill ") as folder:
     sfx = skill / "scripts/efeitos.py"
     review = skill / "scripts/revisar.py"
     trial = skill / "scripts/ensaio.py"
+    subprocess.run([sys.executable, str(root/"ferramentas/testar_revisao.py"),
+                    "--script", str(review), *(["--media"] if args.watch else [])], check=True)
     run(trial, "--help")
     run(review, "--help")
     run(sfx, "sons.wav", "--segundos", "3", "--evento", "0:toque:-8",
@@ -72,6 +74,7 @@ with tempfile.TemporaryDirectory(prefix="editing skill ") as folder:
         result = json.loads(run(review, "pulso.mp4", "--segundos", "6",
                                 "--sem-fala", "--corte", "2", "--corte", "4"))
         assert not result["alertas"] and len(result["cortes"]) == 2
+        assert result["watch_ok"] and result["quadros_watch"]
         assert all((Path(result["pasta"]) / row["arquivo"]).stat().st_size
                    for row in result["cortes"])
         assert "silêncio" in {e["tipo"] for e in result["inspecionar"]}
@@ -82,7 +85,7 @@ with tempfile.TemporaryDirectory(prefix="editing skill ") as folder:
         shutil.copyfile(ref, local)
         result = json.loads(run(review, str(local), "--segundos", "10", "--corte", "2.04",
                                 "--corte", "3.9", "--corte", "5.525", "--corte", "7.38"))
-        assert not result["alertas"]
+        assert not result["alertas"] and result["watch_ok"] and result["quadros_watch"]
         assert (result["largura"], result["altura"], result["fps"], result["segundos"]) == (1080, 1920, 60, 10)
         assert result["audio"]
         assert abs(result["lufs"] + 16) <= 0.2
