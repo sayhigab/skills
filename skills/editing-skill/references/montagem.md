@@ -33,7 +33,7 @@ Para cada ligação importante, anote o último estado da cena A, o primeiro da 
 
 Comece pela voz e pelo som direto. Marque o instante em que um objeto toca a mesa, um botão trava ou uma transição muda de direção. Escolha poucos acentos. Um corte seco pode funcionar melhor em silêncio.
 
-Para uma faixa original sem serviços externos, execute na pasta da skill:
+Para produção, priorize áudio autorizado ou gerador Sound quando disponível. O exemplo abaixo documenta o utilitário legado de efeitos para ambientes que solicitam explicitamente síntese local não musical; não o use para compor música ou substituir uma faixa protegida. Execute na pasta da skill:
 
 ```sh
 python scripts/efeitos.py efeitos.wav --segundos 6 --evento 0:toque:-9 --evento 2:passagem:-10 --evento 2:impacto:-12 --evento 4:brilho:-14

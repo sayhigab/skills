@@ -20,6 +20,10 @@ Uma frase basta para começar. A skill monta o roteiro, anima o produto e revisa
 
 Pulso é um produto fictício. Nesta demonstração compacta de 540 × 960, a revisão incluiu as três cenas selecionadas pelo Watch, as sequências de quadros do MP4 e a escuta das doze batidas.
 
+## Referência de direção criativa
+
+[Estudo aprovado Google Lens, 10 s](references/google-lens.md): como transformar um pedido aberto em uma história que mostra uma função do produto, com volume, cor, transições, legibilidade e som a serviço da narrativa. O estudo documenta o que funcionou e o que foi corrigido sem distribuir o vídeo ou materiais de terceiros.
+
 ## O que a edição leva em conta
 
 - **Referências e estilo** — registra decisões do projeto e trechos reprovados para orientar a versão seguinte.
